@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [3.2.0](https://github.com/acrool/acrool-react-dropdown/compare/v3.1.1...v3.2.0) (2026-12-17)
+
+
+### Features
+
+* aria-selected marks the selected option, add searchFieldLabel and noDataText ([d1cd4d9](https://github.com/acrool/acrool-react-dropdown/commit/d1cd4d9abe732c38d17a591dac6d81ae71e792f2))
+
 ### [3.1.1](https://github.com/acrool/acrool-react-dropdown/compare/v3.1.0...v3.1.1) (2025-04-26)
 
 ## [3.1.0](https://github.com/acrool/acrool-react-dropdown/compare/v3.0.20...v3.1.0) (2025-04-21)
