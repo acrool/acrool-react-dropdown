@@ -137,9 +137,10 @@
     box-sizing: border-box;
 }
 
-.list-item[aria-selected="true"],
-.list-item[aria-selected="true"] .list-item-checked svg,
-.list-item[aria-selected="true"] .list-item-text.list-item-text-placeholder{
+// 鍵盤或滑鼠目前停留的項目 (aria-selected 只表示「已選取」)
+.list-item[data-focus="true"],
+.list-item[data-focus="true"] .list-item-checked svg,
+.list-item[data-focus="true"] .list-item-text.list-item-text-placeholder{
 /*.list-item:hover,*/
 /*.list-item:hover .list-item-checked svg,*/
 /*.list-item:hover .list-item-text.list-item-text-placeholder{*/

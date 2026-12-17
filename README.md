@@ -90,6 +90,19 @@ const Example = () => {
 
 
 
+## Accessibility
+
+- Each option is `role="option"`; `aria-selected` reflects whether the option is **selected** (`DropdownMulti` marks every selected option and the list is `aria-multiselectable`).
+- The option currently under the keyboard / mouse is marked with `data-focus="true"` (use it for custom highlight styles).
+- The search field is `role="searchbox"`. Its accessible name is `searchFieldLabel`, falling back to `searchTextPlaceholder`.
+
+## Props
+
+| Prop | Type | Description |
+|---|---|---|
+| `searchFieldLabel` | `string` | Accessible name of the search field (default: `searchTextPlaceholder`) |
+| `noDataText` | `string` | Text shown when there is no option (default: built-in text of `locale`) |
+
 ## Options
 
 if need use `null` value, options type

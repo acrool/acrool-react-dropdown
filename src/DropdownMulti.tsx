@@ -46,6 +46,8 @@ interface IProps<T> {
     value?: T[] // Array<number,string> 或 null
     options?: Array<TOption<T>>
     searchTextPlaceholder?: string
+    searchFieldLabel?: string
+    noDataText?: string
     isDark?: boolean
     isReverse?: boolean
 }
@@ -62,6 +64,8 @@ interface IProps<T> {
  * @param onChange 選擇視窗當項目異動時
  * @param value Input Value
  * @param searchTextPlaceholder
+ * @param searchFieldLabel 搜尋框的無障礙名稱 (預設同 searchTextPlaceholder)
+ * @param noDataText 沒有選項時顯示的文字 (預設使用 locale 的內建文字)
  * @param isReverse 上下反向模式
  * @param isDark 暗黑模式
  */
@@ -76,6 +80,8 @@ const DropdownMulti = <T extends unknown>({
     onSearchFieldBlur,
     onSearchFieldFocus,
     searchTextPlaceholder = 'type keyword...',
+    searchFieldLabel,
+    noDataText,
     isSearchEnable = false,
     isCheckedEnable = true,
     isAvatarEnable = false,
@@ -273,7 +279,8 @@ const DropdownMulti = <T extends unknown>({
             role="option"
             className={clsx(styles.listItem, {[styles.listItemActive]: isActive})}
             key={`option-${row.value}`}
-            aria-selected={isFocus ? true: undefined}
+            aria-selected={isActive}
+            data-focus={isFocus ? true: undefined}
             onMouseDown={handleOnClick(row.value)}
             onMouseOver={() => setFocusValue(row.value)}
         >
@@ -319,14 +326,14 @@ const DropdownMulti = <T extends unknown>({
                 className={styles.listItem}
                 onClick={handleOnClick()}
             >
-                <div className={clsx(styles.listItemText, styles.listItemTextNoData)}>{i18n('com.dropdown.noData', {def: 'No data'})}</div>
+                <div className={clsx(styles.listItemText, styles.listItemTextNoData)}>{noDataText ?? i18n('com.dropdown.noData', {def: 'No data'})}</div>
             </div>);
 
         }
 
         return elOptions;
 
-    }, [filteredOptions, value, focusValue]);
+    }, [filteredOptions, value, focusValue, noDataText]);
 
 
 
@@ -341,6 +348,8 @@ const DropdownMulti = <T extends unknown>({
             {isSearchEnable &&
                 <input className={clsx(styles.textField, {[styles.textFieldHidden]: !isSearchEnable})}
                     type="text"
+                    role="searchbox"
+                    aria-label={searchFieldLabel ?? searchTextPlaceholder}
                     ref={searchRef}
                     value={keyword}
                     onChange={handleSetKeyword}
@@ -355,7 +364,7 @@ const DropdownMulti = <T extends unknown>({
             }
 
             {/* Options */}
-            <ul className={styles.list} ref={listRef} role="listbox">
+            <ul className={styles.list} ref={listRef} role="listbox" aria-multiselectable="true">
                 {renderOptions()}
             </ul>
 
