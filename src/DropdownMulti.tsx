@@ -27,6 +27,9 @@ import {isGroupOptions} from './utils';
 import useLocale from './locales';
 import {EKeyboardKey} from './config';
 import useComposition from './hooks/useComposition';
+import useFirstLayout from './hooks/useFirstLayout';
+import useLoadingReveal from './hooks/useLoadingReveal';
+import ListSkeleton from './ListSkeleton';
 
 
 
@@ -48,6 +51,9 @@ interface IProps<T> {
     searchTextPlaceholder?: string
     searchFieldLabel?: string
     noDataText?: string
+    isLoading?: boolean
+    loadingText?: string
+    skeletonCount?: number
     isDark?: boolean
     isReverse?: boolean
 }
@@ -66,6 +72,9 @@ interface IProps<T> {
  * @param searchTextPlaceholder
  * @param searchFieldLabel 搜尋框的無障礙名稱 (預設同 searchTextPlaceholder)
  * @param noDataText 沒有選項時顯示的文字 (預設使用 locale 的內建文字)
+ * @param isLoading 選項還在載入：列表改畫骨架列 (不畫選項與 noDataText)，載入完選項逐列進場
+ * @param loadingText 載入中給讀屏軟體的文字 (預設使用 locale 的內建文字)
+ * @param skeletonCount 骨架列數 (預設 5)
  * @param isReverse 上下反向模式
  * @param isDark 暗黑模式
  */
@@ -82,6 +91,9 @@ const DropdownMulti = <T extends unknown>({
     searchTextPlaceholder = 'type keyword...',
     searchFieldLabel,
     noDataText,
+    isLoading = false,
+    loadingText,
+    skeletonCount = 5,
     isSearchEnable = false,
     isCheckedEnable = true,
     isAvatarEnable = false,
@@ -97,6 +109,7 @@ const DropdownMulti = <T extends unknown>({
     const [focusValue, setFocusValue] = useState<T|undefined>(defaultValue);
 
     const {onCompositionFn, compositionStatusRef} = useComposition();
+    const isRevealing = useLoadingReveal(isLoading);
 
     const filteredOptions = useMemo(() => filterOptions(options, keyword), [options, keyword]);
 
@@ -129,6 +142,17 @@ const DropdownMulti = <T extends unknown>({
         });
         
     }, [focusValue, filteredOptions]);
+
+    // 掛上去時外層還沒顯示 (display: none) 的話，上面那一次捲動沒有作用，等列表顯示出來再捲一次
+    useFirstLayout(listRef, () => {
+        if (typeof focusValue === 'undefined' || !listRef.current) return;
+
+        const {groupIndex, itemIndex} = getIndex(filteredOptions, focusValue);
+        if(groupIndex >= 0){
+            scrollIntoViewByGroup(listRef.current, groupIndex, itemIndex);
+        }
+    });
+
 
 
     /**
@@ -298,6 +322,10 @@ const DropdownMulti = <T extends unknown>({
      */
     const renderOptions = useCallback(() => {
 
+        if(isLoading){
+            return <ListSkeleton count={skeletonCount}/>;
+        }
+
         const elOptions = filteredOptions
             ?.filter(option => isGroupOptions(option) ? !isEmpty(option.children): true)
             .map(option => {
@@ -333,7 +361,7 @@ const DropdownMulti = <T extends unknown>({
 
         return elOptions;
 
-    }, [filteredOptions, value, focusValue, noDataText]);
+    }, [filteredOptions, value, focusValue, noDataText, isLoading, skeletonCount]);
 
 
 
@@ -364,9 +392,18 @@ const DropdownMulti = <T extends unknown>({
             }
 
             {/* Options */}
-            <ul className={styles.list} ref={listRef} role="listbox" aria-multiselectable="true">
+            <ul className={styles.list}
+                ref={listRef}
+                role="listbox"
+                aria-multiselectable="true"
+                aria-busy={isLoading ? true: undefined}
+                data-reveal={isRevealing ? true: undefined}
+            >
                 {renderOptions()}
             </ul>
+
+            {/* 載入中給讀屏軟體的文字 (骨架列是裝飾) */}
+            {isLoading && <div className={styles.loadingStatus} role="status">{loadingText ?? i18n('com.dropdown.loading', {def: 'Loading'})}</div>}
 
 
         </div>

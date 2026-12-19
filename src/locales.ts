@@ -7,15 +7,19 @@ interface ILocale {
 const locales: ILocale = {
     'en-US': {
         'com.dropdown.noData': 'No Data',
+        'com.dropdown.loading': 'Loading',
     },
     'zh-TW': {
         'com.dropdown.noData': '沒有資料',
+        'com.dropdown.loading': '載入中',
     },
     'zh-CN': {
         'com.dropdown.noData': '没有资料',
+        'com.dropdown.loading': '加载中',
     },
     'ja-JP': {
         'com.dropdown.noData': 'データなし',
+        'com.dropdown.loading': '読み込み中',
     }
 };
 

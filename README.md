@@ -102,6 +102,24 @@ const Example = () => {
 |---|---|---|
 | `searchFieldLabel` | `string` | Accessible name of the search field (default: `searchTextPlaceholder`) |
 | `noDataText` | `string` | Text shown when there is no option (default: built-in text of `locale`) |
+| `isLoading` | `boolean` | Options are still loading: the list shows skeleton rows (wave pulse) instead of options / `noDataText`; when it turns `false` the options rise in once, row by row |
+| `loadingText` | `string` | Text announced to screen readers while loading (default: built-in text of `locale`) |
+| `skeletonCount` | `number` | Number of skeleton rows while loading (default: `5`) |
+
+### Loading state
+
+```tsx
+<Dropdown options={options} isLoading={isFetching} loadingText="Loading"/>
+```
+
+- The search field stays usable while loading; the keyword is applied once the options arrive.
+- The list is `aria-busy` and a `role="status"` element carries `loadingText`; skeleton rows are decorative.
+- Skeleton color and height: `--skeleton-color` (default `--bg-hover-color`), `--skeleton-height` (default `10px`).
+- Both animations are turned off under `prefers-reduced-motion: reduce`.
+
+### Mounted inside a hidden container
+
+When the host (a popover, a picker) mounts the dropdown while it is still `display: none`, scrolling to the selected option has no effect at mount. The dropdown scrolls to it again the first time the list gets a size, so it always opens at the selected option.
 
 ## Options
 
