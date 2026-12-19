@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [3.2.1](https://github.com/acrool/acrool-react-dropdown/compare/v3.2.0...v3.2.1) (2026-12-19)
+
+
+### Features
+
+* add isLoading skeleton rows, and scroll to the selected option once the list is displayed ([f2c56d4](https://github.com/acrool/acrool-react-dropdown/commit/f2c56d4abaa9e4af9dba503ebc81da4c7dd0722a))
+
 ## [3.2.0](https://github.com/acrool/acrool-react-dropdown/compare/v3.1.1...v3.2.0) (2026-12-17)
 
 
